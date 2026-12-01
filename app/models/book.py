@@ -8,7 +8,7 @@ class Book(Base):
     
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String(255), nullable=False, index=True)
-    description = Column(Integer, nullable=True)
+    description = Column(String(255), nullable=True)
     published_year = Column(Integer, nullable=False)
     
     author_id = Column(Integer, ForeignKey("authors.id", ondelete="RESTRICT"), nullable=False)
@@ -17,7 +17,7 @@ class Book(Base):
     cover_image = Column(String(255), nullable=True) #save path, ex: "static/cover/***.jpg"
     
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
     
     ## Relationship 1-n with Author, Category
     author = relationship("Author", back_populates="books")

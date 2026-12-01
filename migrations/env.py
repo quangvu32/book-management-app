@@ -4,22 +4,20 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
-
 import sys
-import os
-
 from pathlib import Path
-from app.core.config import settings
-from app.db.base import Base # metadata all models
 
-BASE_DIR = Path(__file__).resolve().parents[1] # Folder contain alembic.intersection(y)
+BASE_DIR = Path(__file__).resolve().parents[1] # folder contain alembicx.intersection(y)
 sys.path.append(str(BASE_DIR))
+
+from app.core.config import settings
+from app.db.base import Base # Metadata all models
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.SQLALCHEMY_DATABASE_URL)
 
+config.set_main_option("sqlalchemy.url", settings.SQLALCHEMY_DATABASE_URL)
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
 if config.config_file_name is not None:

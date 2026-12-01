@@ -1,0 +1,10 @@
+alembic==1.20.1
+fastapi==0.116.1
+psycopg2==2.9.13
+psycopg2-binary==2.9.13
+pydantic==2.11.7
+pydantic_core==2.33.2
+SQLAlchemy==2.1.4
+typing-inspection==0.4.1
+typing_extensions==4.15.0
+uvicorn==0.35.0

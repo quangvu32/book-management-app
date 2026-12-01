@@ -80,7 +80,7 @@ def update_category(category_id: int, category_up: CategoryUpdate, db: Session =
 
 @router.delete("/{cate_id}", status_code=status.HTTP_204_NO_CONTENT)
 def update_category(category_id: int, db: Session = Depends(get_db)):
-    """Update category"""
+    """Delete category"""
     category = db.query(models.Category).filter(models.Category.id == category_id).first()    
     
     if not category:

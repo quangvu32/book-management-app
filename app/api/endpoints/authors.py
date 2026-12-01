@@ -81,7 +81,7 @@ def update_author(author_id: int, author_up: AuthorUpdate, db: Session = Depends
 
 @router.delete("/{author_id}", status_code=status.HTTP_204_NO_CONTENT)
 def update_Author(author_id: int, db: Session = Depends(get_db)):
-    """Update author"""
+    """Delete author"""
     author = db.query(models.Author).filter(models.Author.id == author_id).first()    
     
     if not author:
