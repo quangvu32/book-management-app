@@ -1,0 +1,32 @@
+name: book-management
+services:
+  app:
+    build: .
+    networks:
+      - app-network
+    depends_on:
+      - db
+    env_file:
+      - .env
+  
+  # Adding a database service (Postgresql)
+  db:
+    image: postgres:latest
+    container_name: postgres-db
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "${DB_PORT}:5432"
+    networks:
+      - app-network
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    env_file:
+      - .env
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
