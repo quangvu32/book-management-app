@@ -1,18 +1,22 @@
 name: book-management
 services:
   app:
-    build: .
+    build: 
+      context: .
+      dockerfile: Dockerfile
     networks:
       - app-network
     depends_on:
       - db
     env_file:
       - .env
+    ports:
+      - "8081:8080"
   
   # Adding a database service (Postgresql)
   db:
     image: postgres:latest
-    container_name: postgres-db
+    container_name: book-postgres-db
     environment:
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
@@ -21,7 +25,7 @@ services:
     networks:
       - app-network
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql/data
     env_file:
       - .env
 

@@ -40,7 +40,7 @@ def upgrade() -> None:
     op.create_table('books',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('title', sa.String(length=255), nullable=False),
-    sa.Column('description', sa.Integer(), nullable=True),
+    sa.Column('description', sa.Text(), nullable=True),
     sa.Column('published_year', sa.Integer(), nullable=False),
     sa.Column('author_id', sa.Integer(), nullable=False),
     sa.Column('category_id', sa.Integer(), nullable=False),
